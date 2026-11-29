@@ -6,6 +6,7 @@ The LLM brain of (.)figs.
 cerebrum/
 ├── AGENTS.md          # global preferences for every agent
 └── skills/<name>/     # one folder per skill, each with a SKILL.md
+                       #   (saved prompts = skills with disable-model-invocation: true)
 ```
 
 `../init.py` wires it up:

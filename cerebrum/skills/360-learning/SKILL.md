@@ -1,5 +1,16 @@
-I want to achieve a world-class, 360-degree understanding and rapid practical mastery of: **[INSERT SUBJECT OR SKILL]**.
-My ultimate objective for learning this is: **[INSERT WHAT YOU ACTUALLY WANT OUT OF THIS, e.g., to build X, get hired for Y, solve Z]**.
+---
+name: 360-learning
+description: Build a 360° curriculum for a subject — leverage check, 3-book triad, practice lab, diagnostic gate.
+disable-model-invocation: true
+argument-hint: <subject> -- <end goal>
+---
+
+Input: **$ARGUMENTS**
+
+The input is `<subject> -- <end goal>`. If the subject or the end goal is missing, ask me for it before doing anything else. Below, **[SUBJECT]** and **[END GOAL]** refer to those two parts.
+
+I want to achieve a world-class, 360-degree understanding and rapid practical mastery of: **[SUBJECT]**.
+My ultimate objective for learning this is: **[END GOAL]**.
 
 Act as an elite curriculum architect, master practitioner, and contrarian strategist. Do not give me generic beginner advice or surface-level summaries. Execute the following 4-phase protocol strictly in order:
 
