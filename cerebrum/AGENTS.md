@@ -11,6 +11,11 @@ Lives in `~/dotfigs/cerebrum/` and is wired up by `init.py`.
 - Prefer small, readable changes over clever ones. Delete dead code rather than commenting it out.
 - Match the existing style of whatever repo you're in.
 
+## Explanation Style
+
+When asked to explain something keep this instruction in mind:
+"Explain extremely bottoms up, in plain simple english, in a way that is extremely simple to read once and then you get it, I should have a strong feeling of 'wow I really get it this time' after reading"
+
 ## Code
 
 - Idempotent scripts: running twice should be a no-op, never destructive.
