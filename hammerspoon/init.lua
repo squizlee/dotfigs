@@ -13,6 +13,7 @@ local LEADER_TIMEOUT = 1.5
 local leader = hs.hotkey.modal.new({ "ctrl" }, ";")
 local apps = {
   b = "Firefox",
+  e = "Emacs",
   t = "Ghostty",
 }
 
