@@ -232,6 +232,21 @@
   ;; Code only: in prose a lone ' or " is usually meant.
   (add-hook 'prog-mode-hook #'electric-pair-local-mode)
 
+  ;; justfiles: highlighting, plus a recipe list (SPC c j) to run them from.
+  (use-package just-mode)
+  (use-package justl
+    :commands justl
+    :config
+    ;; Evil's normal state would otherwise read e/w as word motions.
+    (evil-define-key 'normal justl-mode-map
+      (kbd "RET") #'justl-exec-recipe        ; run recipe on this line
+      "e" #'justl-exec-recipe
+      "w" #'justl--exec-recipe-with-args     ; prompts for arguments
+      "E" #'justl-exec-shell                 ; run it in a terminal
+      "o" #'justl-go-to-recipe               ; open the justfile there
+      "gr" #'justl--refresh-buffer
+      "?" #'justl-help-popup))
+
   ;; Completion popup while typing, like VS Code's IntelliSense.
   (use-package corfu
     :init
@@ -319,6 +334,7 @@
       "c f" '(eglot-format-buffer :which-key "format")
       "c o" '(ff-find-other-file :which-key "header/source")
       "c x" '(flymake-show-project-diagnostics :which-key "project errors")
+      "c j" '(justl :which-key "just recipes")
       "o" '(:ignore t :which-key "open")
       "o p" '(my/treemacs-toggle :which-key "file tree")
       "o t" '(my/vterm-toggle :which-key "terminal panel")
