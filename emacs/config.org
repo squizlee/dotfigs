@@ -184,6 +184,42 @@
     :hook (markdown-mode . visual-line-mode))      ; wrap long lines at words
 #+END_SRC
 
+** Coding
+#+BEGIN_SRC emacs-lisp
+  ;; Tree-sitter modes (accurate highlighting and indentation). Grammars are
+  ;; downloaded and compiled the first time a file of that language is opened.
+  ;; Limited to these languages so it doesn't take over other modes.
+  (use-package treesit-auto
+    :init
+    (setq treesit-auto-install t
+          treesit-auto-langs '(c cpp cmake))
+    :config
+    (treesit-auto-add-to-auto-mode-alist treesit-auto-langs)
+    (global-treesit-auto-mode 1))
+
+  ;; Language server client (built in). For C/C++ it runs clangd, which needs
+  ;; a compile_commands.json in the project (CMake: -DCMAKE_EXPORT_COMPILE_COMMANDS=ON).
+  (use-package eglot
+    :ensure nil
+    :hook ((c-ts-mode c++-ts-mode) . eglot-ensure)
+    :config
+    (add-hook 'eglot-managed-mode-hook #'my/format-on-save-if-styled))
+
+  (defun my/format-on-save-if-styled ()
+    "Format on save, but only in projects that have a .clang-format.
+  Elsewhere clangd would impose its default style on someone else's code."
+    (when (locate-dominating-file default-directory ".clang-format")
+      (add-hook 'before-save-hook #'eglot-format-buffer nil t)))
+
+  ;; Completion popup while typing, like VS Code's IntelliSense.
+  (use-package corfu
+    :init
+    (setq corfu-auto t          ; pop up without pressing a key
+          corfu-auto-delay 0.2
+          corfu-auto-prefix 2)  ; after 2 characters
+    (global-corfu-mode 1))
+#+END_SRC
+
 ** AI agents
 #+BEGIN_SRC emacs-lisp
   ;; Claude Code (and other agents) in a normal Emacs buffer, over the Agent
@@ -256,6 +292,12 @@
       "a a" '(agent-shell :which-key "agent (sends selection)")
       "a n" '(agent-shell-new-shell :which-key "new agent session")
       "a f" '(agent-shell-send-file :which-key "send file to agent")
+      "c" '(:ignore t :which-key "code")
+      "c r" '(eglot-rename :which-key "rename symbol")
+      "c a" '(eglot-code-actions :which-key "code actions")
+      "c f" '(eglot-format-buffer :which-key "format")
+      "c o" '(ff-find-other-file :which-key "header/source")
+      "c x" '(flymake-show-project-diagnostics :which-key "project errors")
       "o" '(:ignore t :which-key "open")
       "o p" '(my/treemacs-toggle :which-key "file tree")
       "o t" '(my/vterm-toggle :which-key "terminal panel")
