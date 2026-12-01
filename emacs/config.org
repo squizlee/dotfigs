@@ -27,6 +27,13 @@
   ;; Same font and size as Ghostty (ghostty/config).
   (set-face-attribute 'default nil :family "Iosevka" :height 150)
 
+  ;; Relative line numbers (for 5j, 3dk...) in code, text and config files.
+  ;; Not in terminals, the file tree or agent buffers.
+  (setq display-line-numbers-type 'relative
+        display-line-numbers-width-start t) ; fixed width, so text doesn't shift
+  (dolist (hook '(prog-mode-hook text-mode-hook conf-mode-hook))
+    (add-hook hook #'display-line-numbers-mode))
+
   (use-package dracula-theme
     :config
     (load-theme 'dracula t))
