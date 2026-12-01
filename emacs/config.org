@@ -4,6 +4,17 @@
 
 * Config
 
+** Shell PATH
+#+BEGIN_SRC emacs-lisp
+  ;; Launched from the Dock or Hammerspoon, Emacs only sees /usr/bin:/bin, so
+  ;; it can't find Homebrew or ~/.local/bin tools (rg, node, claude...).
+  ;; Copy PATH from a login shell instead. Costs about half a second at start.
+  (use-package exec-path-from-shell
+    :if (memq window-system '(mac ns))
+    :config
+    (exec-path-from-shell-initialize))
+#+END_SRC
+
 ** Remove GUI
 #+BEGIN_SRC emacs-lisp
     (tool-bar-mode -1)
@@ -173,6 +184,24 @@
     :hook (markdown-mode . visual-line-mode))      ; wrap long lines at words
 #+END_SRC
 
+** AI agents
+#+BEGIN_SRC emacs-lisp
+  ;; Claude Code (and other agents) in a normal Emacs buffer, over the Agent
+  ;; Client Protocol. Claude needs the claude-agent-acp adapter, which init.py
+  ;; installs with npm; it uses the existing `claude' login, not an API key.
+  (use-package agent-shell
+    :commands (agent-shell agent-shell-new-shell agent-shell-send-file)
+    :config
+    (setq agent-shell-preferred-agent-config '(preselect . claude-code) ; picker defaults to Claude
+          ;; Open as a panel on the right, like VS Code's chat.
+          agent-shell-display-action '((display-buffer-in-side-window)
+                                       (side . right)
+                                       (window-width . 0.4))
+          ;; The agent otherwise starts with a bare environment (no PATH).
+          agent-shell-anthropic-claude-environment
+          (agent-shell-make-environment-variables :inherit-env t)))
+#+END_SRC
+
 ** Server
 #+BEGIN_SRC emacs-lisp
   ;; Lets `emacsclient` (the `e` shell function) open files in this Emacs.
@@ -223,10 +252,16 @@
       "w d" '(delete-window :which-key "delete window")
       "w q" '(delete-window :which-key "delete window")
       "w o" '(delete-other-windows :which-key "only window")
+      "a" '(:ignore t :which-key "agent")
+      "a a" '(agent-shell :which-key "agent (sends selection)")
+      "a n" '(agent-shell-new-shell :which-key "new agent session")
+      "a f" '(agent-shell-send-file :which-key "send file to agent")
       "o" '(:ignore t :which-key "open")
       "o p" '(my/treemacs-toggle :which-key "file tree")
       "o t" '(my/vterm-toggle :which-key "terminal panel")
       "o T" '(vterm :which-key "terminal here")
+      "t" '(:ignore t :which-key "toggle")
+      "t F" '(toggle-frame-fullscreen :which-key "full screen")
       "q q" '(save-buffers-kill-terminal :which-key "quit Emacs")))
 
   (use-package which-key

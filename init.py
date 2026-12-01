@@ -78,6 +78,11 @@ DUTI = ROOT / "macos" / "duti"
 # upgraded or uninstalled.
 BREWFILE = ROOT / "macos" / "Brewfile"
 
+# Global npm packages, installed if missing (never upgraded or removed).
+NPM_GLOBALS = [
+    "@agentclientprotocol/claude-agent-acp",  # Claude Code for Emacs agent-shell
+]
+
 DRY_RUN = False
 
 
@@ -271,6 +276,26 @@ def install_brew_packages() -> None:
         say("!", "brew bundle install failed (output above)")
 
 
+def install_npm_globals() -> None:
+    """Install each package in NPM_GLOBALS that isn't installed globally."""
+    if not shutil.which("npm"):
+        return say("!", "npm not on PATH (brew install node), npm packages skipped")
+    listed = subprocess.run(["npm", "ls", "-g", "--depth=0", "--json"], capture_output=True, text=True).stdout
+    installed = json.loads(listed or "{}").get("dependencies", {})
+    missing = [pkg for pkg in NPM_GLOBALS if pkg not in installed]
+    if not missing:
+        return say("·", f"{len(NPM_GLOBALS)} npm package{'s' if len(NPM_GLOBALS) != 1 else ''}")
+    for pkg in missing:
+        if DRY_RUN:
+            say("+", pkg)
+            continue
+        result = subprocess.run(["npm", "install", "-g", pkg], capture_output=True, text=True)
+        if result.returncode == 0:
+            say("+", pkg)
+        else:
+            say("!", f"{pkg} failed: {(result.stderr or result.stdout).strip()}")
+
+
 def section(title: str) -> None:
     print(f"\n▸ {title}")
 
@@ -290,6 +315,9 @@ def main() -> int:
     if platform.system() == "Darwin":
         section("homebrew")
         install_brew_packages()
+
+    section("npm")
+    install_npm_globals()
 
     section("dotfiles")
     for src, dst in LINKS.items():
