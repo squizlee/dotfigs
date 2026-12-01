@@ -162,6 +162,17 @@
       (treemacs-add-and-display-current-project-exclusively)))
 #+END_SRC
 
+** Markdown
+#+BEGIN_SRC emacs-lisp
+  ;; .md files open in GitHub-flavoured mode (tables, task lists, ``` blocks).
+  (use-package markdown-mode
+    :mode ("\\.md\\'" . gfm-mode)
+    :init
+    (setq markdown-fontify-code-blocks-natively t ; colour code blocks by language
+          markdown-hide-urls t)                   ; show [link] not [link](url)
+    :hook (markdown-mode . visual-line-mode))      ; wrap long lines at words
+#+END_SRC
+
 ** Server
 #+BEGIN_SRC emacs-lisp
   ;; Lets `emacsclient` (the `e` shell function) open files in this Emacs.
