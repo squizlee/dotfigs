@@ -37,6 +37,16 @@
   (use-package dracula-theme
     :config
     (load-theme 'dracula t))
+
+  ;; Make the selected window obvious: other windows get a darker background,
+  ;; and only the selected one shows a cursor.
+  (setq-default cursor-in-non-selected-windows nil)
+  (use-package auto-dim-other-buffers
+    :config
+    (set-face-attribute 'auto-dim-other-buffers nil :background "#21222c")
+    (set-face-attribute 'auto-dim-other-buffers-hide nil
+                        :foreground "#21222c" :background "#21222c")
+    (auto-dim-other-buffers-mode 1))
 #+END_SRC
 
 ** Remove backup file clutter
@@ -217,6 +227,10 @@
   Elsewhere clangd would impose its default style on someone else's code."
     (when (locate-dominating-file default-directory ".clang-format")
       (add-hook 'before-save-hook #'eglot-format-buffer nil t)))
+
+  ;; Type ( [ { " and the closer is added; typing the closer steps over it.
+  ;; Code only: in prose a lone ' or " is usually meant.
+  (add-hook 'prog-mode-hook #'electric-pair-local-mode)
 
   ;; Completion popup while typing, like VS Code's IntelliSense.
   (use-package corfu
