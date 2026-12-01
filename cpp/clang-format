@@ -1,0 +1,4 @@
+# My default C/C++ style, linked to ~/.clang-format by init.py. clang-format
+# and clangd use it for any project under ~ that has no .clang-format of its own.
+BasedOnStyle: LLVM
+IndentWidth: 4

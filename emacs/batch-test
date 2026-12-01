@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Load the real Emacs config headless, for testing it without a GUI.
+# History, recent files, known projects and the treemacs workspace go to a
+# temp dir that is deleted afterwards, so a test never touches real state.
+#
+# Usage: emacs/batch-test -l check.el
+#        emacs/batch-test --eval '(princ major-mode)'
+#        echo y | emacs/batch-test --eval '(yes-or-no-p "ok? ")'   # prompts read stdin
+set -euo pipefail
+
+EMACS="${EMACS:-/Applications/Emacs.app/Contents/MacOS/Emacs}"
+INIT_DIR="$HOME/.config/emacs"
+state="$(mktemp -d)"
+trap 'rm -rf "$state"' EXIT
+
+"$EMACS" --batch --init-directory "$INIT_DIR" --eval "(progn
+  (package-initialize)
+  (setq server-name \"batch-test-$$\"
+        recentf-save-file \"$state/recentf\"
+        savehist-file \"$state/history\"
+        project-list-file \"$state/projects\"
+        treemacs-persist-file \"$state/treemacs-persist\"
+        transient-history-file \"$state/transient-history\"
+        auto-save-list-file-prefix nil))" \
+  -l "$INIT_DIR/init.el" "$@"

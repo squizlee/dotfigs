@@ -41,6 +41,7 @@ LINKS = {
     ROOT / "emacs" / "init.el": HOME / ".config" / "emacs" / "init.el",
     AGENTS_MD: HOME / ".codex" / "AGENTS.md",
     ROOT / "shell" / "starship.toml": HOME / ".config" / "starship.toml",
+    ROOT / "cpp" / "clang-format": HOME / ".clang-format",
     ROOT / "ghostty" / "config": HOME / ".config" / "ghostty" / "config",
     ROOT / "ghostty" / "shaders": HOME / ".config" / "ghostty" / "shaders",
     ROOT / "vscode" / "settings.json": VSCODE_SETTINGS,

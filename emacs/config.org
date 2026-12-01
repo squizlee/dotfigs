@@ -58,6 +58,8 @@
 ** Disable the audible bell
 #+BEGIN_SRC emacs-lisp
   (setq ring-bell-function 'ignore)
+  ;; Answer "yes or no" prompts with y/n.
+  (setq use-short-answers t)
 #+END_SRC
 
 ** Recent files
@@ -176,7 +178,11 @@
     :commands treemacs-add-and-display-current-project-exclusively
     :config
     ;; The tree always shows the project you are in, like a VS Code window.
-    (treemacs-project-follow-mode 1))
+    (treemacs-project-follow-mode 1)
+    ;; Open in a split with Vim/SPC w naming (treemacs's own names are reversed):
+    ;; o v = side by side, o s = below.
+    (define-key treemacs-node-visit-map (kbd "v") #'treemacs-visit-node-horizontal-split)
+    (define-key treemacs-node-visit-map (kbd "s") #'treemacs-visit-node-vertical-split))
 
   (use-package treemacs-evil
     :after (treemacs evil))
@@ -220,13 +226,70 @@
     :ensure nil
     :hook ((c-ts-mode c++-ts-mode) . eglot-ensure)
     :config
+    ;; clangd's format-as-you-type re-indents each new line before
+    ;; electric-pair can open f(|) into a block. Tree-sitter indents instead.
+    (setq eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider))
     (add-hook 'eglot-managed-mode-hook #'my/format-on-save-if-styled))
 
+  ;; Indent with spaces, never tabs.
+  (setq-default indent-tabs-mode nil)
+
+  ;; When ( or [ ends its line, indent what's inside one level and put the
+  ;; closer back at the line's level, like {}:   f(        not   f(
+  ;;                                                  x                x
+  ;;                                                );                 )
+  ;; With an argument after the ( it still aligns under it: foo(a,
+  ;;                                                            b)
+  (defun my/c-ts-dangling-open-p (_node parent _bol)
+    (and parent
+         (member (treesit-node-type parent) '("argument_list" "parameter_list"))
+         (save-excursion
+           (goto-char (treesit-node-start parent))
+           (looking-at "[([][ \t]*$"))))
+
+  (defun my/c-ts-block-style-parens ()
+    (let ((rules `((,(lambda (n p b) (and (my/c-ts-dangling-open-p n p b)
+                                          (member (treesit-node-type n) '(")" "]"))))
+                    parent-bol 0)
+                   (my/c-ts-dangling-open-p parent-bol c-ts-mode-indent-offset))))
+      (setq-local treesit-simple-indent-rules
+                  (mapcar (lambda (lang) (cons (car lang) (append rules (cdr lang))))
+                          treesit-simple-indent-rules))))
+  (add-hook 'c-ts-mode-hook #'my/c-ts-block-style-parens)
+  (add-hook 'c++-ts-mode-hook #'my/c-ts-block-style-parens)
+
+  ;; ~/.clang-format (dotfigs cpp/clang-format) is my default style for any
+  ;; project without its own; clang-format finds it by searching parent dirs.
+  (defvar my/default-clang-format "~/.clang-format")
+
+  (defun my/clang-format-file ()
+    "The .clang-format clang-format will use for this buffer, or nil."
+    (when-let* ((dir (locate-dominating-file default-directory ".clang-format")))
+      (expand-file-name ".clang-format" dir)))
+
   (defun my/format-on-save-if-styled ()
-    "Format on save, but only in projects that have a .clang-format.
-  Elsewhere clangd would impose its default style on someone else's code."
-    (when (locate-dominating-file default-directory ".clang-format")
-      (add-hook 'before-save-hook #'eglot-format-buffer nil t)))
+    "Format on save, but only in projects with their own .clang-format.
+  Elsewhere my default style would reformat someone else's code."
+    (when-let* ((file (my/clang-format-file)))
+      (unless (file-equal-p file my/default-clang-format)
+        (add-hook 'before-save-hook #'eglot-format-buffer nil t))))
+
+  (defun my/c-ts-indent-from-clang-format ()
+    "Indent new lines by the width clang-format will use, so saving doesn't
+  re-indent what was just typed. 4 when there is no .clang-format."
+    (setq-local
+     c-ts-mode-indent-offset
+     (or (when-let* ((file (my/clang-format-file)))
+           (with-temp-buffer
+             (insert-file-contents file)
+             (cond ((re-search-forward "^IndentWidth:[ \t]*\\([0-9]+\\)" nil t)
+                    (string-to-number (match-string 1)))
+                   ;; No IndentWidth: the base style decides.
+                   ((re-search-forward "^BasedOnStyle:[ \t]*\\(WebKit\\|Microsoft\\)" nil t) 4)
+                   ((re-search-forward "^BasedOnStyle:" nil t) 2))))
+         4)))
+  (add-hook 'c-ts-mode-hook #'my/c-ts-indent-from-clang-format)
+  (add-hook 'c++-ts-mode-hook #'my/c-ts-indent-from-clang-format)
 
   ;; Type ( [ { " and the closer is added; typing the closer steps over it.
   ;; Code only: in prose a lone ' or " is usually meant.
