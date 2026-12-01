@@ -10,6 +10,17 @@ fi
 export EDITOR=vim
 export VISUAL=vim
 
+# Emacs: `e` opens a file or folder (default: here) in the running Emacs,
+# or launches Emacs if it isn't running. emacsclient ships inside Emacs.app.
+if [[ -d /Applications/Emacs.app/Contents/MacOS/bin ]]; then
+  path+=(/Applications/Emacs.app/Contents/MacOS/bin)
+fi
+e() {
+  local target="${${1:-.}:A}"
+  emacsclient -n "$target" 2>/dev/null || open -a Emacs --args "$target"
+  open -a Emacs  # bring it to the front
+}
+
 # Claude Code: no greyed-out suggested next prompt (it leaks answers in tutor skills).
 export CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false
 
