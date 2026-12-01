@@ -1,0 +1,11 @@
+# What this repo's configs need. init.py installs anything missing (never
+# upgrades or uninstalls). Emacs and Ghostty are installed outside Homebrew.
+
+cask "font-iosevka"  # Emacs and Ghostty font
+cask "hammerspoon"   # hammerspoon/init.lua
+
+brew "duti"          # macos/duti default apps
+brew "starship"      # shell prompt
+brew "ripgrep"       # Emacs project search (SPC /)
+brew "cmake"         # builds Emacs vterm
+brew "libtool"       # builds Emacs vterm

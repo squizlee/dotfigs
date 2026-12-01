@@ -11,6 +11,16 @@
     (scroll-bar-mode -1)
 #+END_SRC
 
+** Appearance
+#+BEGIN_SRC emacs-lisp
+  ;; Same font and size as Ghostty (ghostty/config).
+  (set-face-attribute 'default nil :family "Iosevka" :height 150)
+
+  (use-package dracula-theme
+    :config
+    (load-theme 'dracula t))
+#+END_SRC
+
 ** Remove backup file clutter
 #+BEGIN_SRC emacs-lisp
   (setq make-backup-files nil)

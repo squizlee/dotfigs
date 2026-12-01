@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import re
 import shutil
@@ -72,6 +73,10 @@ VSCODE_EXTENSIONS = ROOT / "vscode" / "extensions.txt"
 
 # macOS default apps per file type, one `duti -s` per line.
 DUTI = ROOT / "macos" / "duti"
+
+# Homebrew packages the configs rely on. Missing ones are installed; nothing is
+# upgraded or uninstalled.
+BREWFILE = ROOT / "macos" / "Brewfile"
 
 DRY_RUN = False
 
@@ -244,6 +249,28 @@ def apply_default_apps() -> None:
         say("·", f"{', '.join(kinds)} → {bundle}")
 
 
+def install_brew_packages() -> None:
+    """Install whatever in macos/Brewfile is missing, without upgrading anything."""
+    if not shutil.which("brew"):
+        return say("!", "Homebrew not installed (https://brew.sh), packages skipped")
+    env = {**os.environ, "HOMEBREW_BUNDLE_NO_UPGRADE": "1"}
+    check = subprocess.run(
+        ["brew", "bundle", "check", "--verbose", "--file", BREWFILE],
+        capture_output=True, text=True, env=env,
+    )
+    if check.returncode == 0:
+        return say("·", "Brewfile satisfied")
+    # brew prints the missing list ("→ Formula x needs to be installed.") to stderr.
+    missing = [line.removeprefix("→ ") for line in check.stderr.splitlines() if line.startswith("→")]
+    for item in missing:
+        say("+", item)
+    if DRY_RUN:
+        return
+    result = subprocess.run(["brew", "bundle", "install", "--file", BREWFILE], env=env)
+    if result.returncode != 0:
+        say("!", "brew bundle install failed (output above)")
+
+
 def section(title: str) -> None:
     print(f"\n▸ {title}")
 
@@ -259,6 +286,10 @@ def main() -> int:
         return 1
 
     print(f"(.)figs → {tilde(HOME)}" + ("  [dry run]" if DRY_RUN else ""))
+
+    if platform.system() == "Darwin":
+        section("homebrew")
+        install_brew_packages()
 
     section("dotfiles")
     for src, dst in LINKS.items():
