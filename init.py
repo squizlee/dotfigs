@@ -146,6 +146,33 @@ def ensure_line(path: Path, line: str, *, append: bool = False) -> None:
             path.write_text(f"{line}\n\n{text}")
 
 
+def disable_claude_commit_attribution() -> None:
+    path = HOME / ".claude" / "settings.json"
+    try:
+        settings = json.loads(path.read_text()) if path.exists() else {}
+    except json.JSONDecodeError:
+        return say("!", f"{tilde(path)} is invalid JSON, skipped")
+    if not isinstance(settings, dict):
+        return say("!", f"{tilde(path)} must contain an object, skipped")
+
+    attribution = settings.get("attribution", {})
+    if attribution is True:
+        attribution = {}
+    if attribution is False:
+        return say("·", "Claude commit attribution disabled")
+    if not isinstance(attribution, dict):
+        return say("!", f"unexpected attribution in {tilde(path)}, skipped")
+    updated = {**attribution, "commit": "", "sessionUrl": False}
+    if attribution == updated:
+        return say("·", "Claude commit attribution disabled")
+
+    say("+", f"{tilde(path)} ← disable Claude commit attribution")
+    if not DRY_RUN:
+        settings["attribution"] = updated
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n")
+
+
 def ghostty_terminal_colors() -> dict[str, str]:
     conf: dict[str, str] = {}
     palette: dict[int, str] = {}
@@ -340,6 +367,7 @@ def main() -> int:
 
     section("cerebrum")
     ensure_line(CLAUDE_MD, CLAUDE_IMPORT)
+    disable_claude_commit_attribution()
     skills = sorted(p for p in SKILLS.iterdir() if (p / "SKILL.md").is_file())
     for target in SKILL_DIRS:
         prune(target)

@@ -44,4 +44,5 @@ When this session shows an instruction is wrong, stale, or missing (I corrected 
 ## Git
 
 - Conventional-ish commit messages (`feat:`, `fix:`, `chore:`), imperative mood.
+- Omit AI attribution from commit messages and suggestions, including AI co-author trailers, generated-by signatures and session links. Keep human co-authors.
 - Never commit, push, or create PRs. I do my own commits. Leave changes in the working tree and tell me what's ready; suggest a commit message if useful.
