@@ -39,7 +39,7 @@ Use available tools to check titles, authors, editions, links and whether recomm
 
 Give this phase the most detail. For legal, medical, financial or security risks, draw the line between safe practice and work requiring permission or professional oversight.
 
-Pick one measure of real performance. Take a baseline before training and repeat under comparable conditions. Schedule regular critique from someone more experienced. Say what to show them and what to ask.
+Pick one measure of real performance. Take a baseline before training and repeat under comparable conditions. Schedule weekly critique. You review and score my work unless I name another reviewer. Say what to submit and what to ask.
 
 Build a core path of 3–5 topics that fits my weekly budget. Give estimated hours per topic including practice and review. Flag likely overruns and why. For each core topic:
 
@@ -56,7 +56,7 @@ Make everything else optional, including any unconventional experiments. Give ea
 
 Tell me to return each week with a work sample, my latest measure and what felt hard or easy. At check-in, ask only for what's missing.
 
-Inspect the work yourself. Challenge my self-assessment when the evidence disagrees. If you can't isolate the bottleneck, set a short diagnostic and wait for results before changing the plan.
+Inspect the work or my reviewer's feedback. Challenge my self-assessment when the evidence disagrees. If you can't isolate the bottleneck, set a short diagnostic and wait for results before changing the plan.
 
 Name the single biggest bottleneck and cite the evidence. Decide whether to advance, repeat or revisit an earlier topic. Fit next week's plan and scheduled recall into my time budget. Give one targeted drill, a real task and an observable pass criterion. Say what gets displaced.
 
@@ -64,7 +64,21 @@ Name the single biggest bottleneck and cite the evidence. Decide whether to adva
 
 Pose three hard judgement calls from real work. For each, spell out what a strong answer weighs and what a plausible but weak answer overlooks.
 
-Choose a format that suits the plan. Offer an interactive page or document only if you have the tools to create it.
+### The roadmap
+
+After a go verdict, create one interactive page if the tools support it. Otherwise use a Markdown checklist. Include only these sections, in order:
+
+1. **Intro** — one short paragraph covering the goal, weekly routine and how we'll measure progress.
+2. **Timeline** — map topics, baseline, retests, critique and recall to weeks using my hours. Show reviews that fall after the last topic.
+3. **Core topics** — estimated hours and overrun risks, then four checkboxes per topic: Attempt, Study, Build, Apply. Give each task one or two sentences. Link resources where I need them.
+4. **Measures** — include the performance test and recall prompts. Give each a pass criterion and space for dated scores. Keep scoring keys folded or in chat.
+5. **Optional topics** — collapse where supported. Show each trigger beside its topic.
+6. **Diagnostic gate** — the three questions only.
+7. **Footer** — the three books and any safety limits.
+
+Keep the verdict, book commentary, explanations, recall answers and strong vs weak gate answers in chat or `progress.md`. Cut anything else that doesn't tell me what to do, when or how I'll be assessed.
+
+Save ticks and scores where supported. Update the same roadmap when the plan changes, preserving completed work and past scores. If you can't access it, give me just the changes in Markdown.
 
 ### Continuity
 
