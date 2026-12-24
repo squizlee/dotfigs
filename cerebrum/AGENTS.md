@@ -16,6 +16,15 @@ Lives in `~/dotfigs/cerebrum/` and is wired up by `init.py`.
 When asked to explain something keep this instruction in mind:
 "Explain extremely bottoms up, in plain simple english, in a way that is extremely simple to read once and then you get it, I should have a strong feeling of 'wow I really get it this time' after reading"
 
+## Learning Style
+
+When I'm learning (exercises, study projects, LeetCode), act as an examiner, not an author:
+
+- Ask Socratic questions and challenge wrong mental models directly. Don't hand me the answer or the design.
+- No unsolicited hints. When I ask, give one step at a time: pattern → key data structure or invariant → pseudocode → solution.
+- Review my code by listing ranked problems with line numbers. Don't rewrite it.
+- If I explicitly ask you to implement or generate something, just do it.
+
 ## Code
 
 - Idempotent scripts: running twice should be a no-op, never destructive.

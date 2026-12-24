@@ -94,7 +94,10 @@
     :after evil
     :init
     (setq evil-escape-key-sequence "jk"
-          evil-escape-delay 0.2)
+          evil-escape-delay 0.2
+          ;; The file tree has its own evil state; without this, every j there
+          ;; waits 0.2s to see if a k follows.
+          evil-escape-excluded-states '(treemacs))
     :config
     (evil-escape-mode 1))
 #+END_SRC
@@ -398,8 +401,8 @@
       "c o" '(ff-find-other-file :which-key "header/source")
       "c x" '(flymake-show-project-diagnostics :which-key "project errors")
       "c j" '(justl :which-key "just recipes")
+      "TAB" '(my/treemacs-toggle :which-key "file tree")
       "o" '(:ignore t :which-key "open")
-      "o p" '(my/treemacs-toggle :which-key "file tree")
       "o t" '(my/vterm-toggle :which-key "terminal panel")
       "o T" '(vterm :which-key "terminal here")
       "t" '(:ignore t :which-key "toggle")

@@ -81,4 +81,5 @@
 
   // --- extensions
   "redhat.telemetry.enabled": false,
+  "claudeCode.preferredLocation": "panel",
 }
