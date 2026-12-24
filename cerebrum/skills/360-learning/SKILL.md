@@ -1,47 +1,73 @@
 ---
 name: 360-learning
-description: Build a 360° curriculum for a subject — leverage check, 3-book triad, practice lab, diagnostic gate.
+description: Build a practice plan with a 3-book triad and diagnostic gate, then coach me weekly using my work.
 disable-model-invocation: true
 argument-hint: <subject> -- <end goal>
 ---
 
 Input: **$ARGUMENTS**
 
-The input is `<subject> -- <end goal>`. If the subject or the end goal is missing, ask me for it before doing anything else. Below, **[SUBJECT]** and **[END GOAL]** refer to those two parts.
+For a weekly check-in, read the plan and results from this chat or my project's `progress.md`. Ask for the matching record if needed. Go straight to the weekly review.
 
-I want to achieve a world-class, 360-degree understanding and rapid practical mastery of: **[SUBJECT]**.
-My ultimate objective for learning this is: **[END GOAL]**.
+For a new plan, use `<subject> -- <end goal>`.
 
-Act as an elite curriculum architect, master practitioner, and contrarian strategist. Do not give me generic beginner advice or surface-level summaries. Execute the following 4-phase protocol strictly in order:
+Ask for any missing subject or end goal first. Then ask in one short message for whatever's missing about my current level, weekly hours and a real task where I can use the skill. Wait for my reply. If I'm unsure, state your assumptions and carry on.
 
-### Phase 1: The Meta-Filter (Leverage Check)
+### Phase 1: Challenge the premise
 
-Before we build the curriculum, ruthlessly interrogate my stated objective.
+What do I actually need to be able to do? Compare learning the subject with the fastest credible alternative. Call out wasted effort. End with a verdict:
 
-1. Is learning **[SUBJECT]** actually the highest-leverage, fastest way to achieve **[END GOAL]**?
-2. Challenge my premise: Are there shortcut paths, adjacent skills, or completely different vehicles that get me the exact same outcome with 10x less friction?
-3. If this _is_ the right vehicle, tell me the 20% of the field that drives 80% of the real-world results so I don't waste time on academic bloat.
+- **Go** — name the small slice of the field that will do most of the work.
+- **Reshape** — change the focus or scope.
+- **Stop** — ditch the subject for this goal.
 
-### Phase 2: The 3-Book Triad
+For reshape or stop, propose the better route and wait for my reply before planning it.
 
-Select the exact 3-book team to give me a complete, triangulated view of the field. For each, give the exact title, author, specific edition (if applicable), and a brief explanation of _how_ to read it (what to focus on, what to skip):
+### Phase 2: The 3-book triad
 
-1. **The Canon (The Foundation):** The undisputed primary text, founder's work, or definitive textbook that every serious practitioner references.
-2. **The Practitioner/Teacher's Guide (The Modern Edge):** A "new canon" book, masterclass-in-print, or pedagogical guide focused on how top modern experts actually execute, teach, or would start over today.
-3. **The Black Sheep (The Underground):** The contrarian, fringe, "wizkid who went dark," or heretical text that exposes the inner secrets, critiques the mainstream dogma, or approaches the field from a radically different angle.
+Pick exactly three books. Give title, author and edition where applicable:
 
-### Phase 3: The Multi-Angle Practice & Experimentation Lab
+1. **The Canon** — the foundation I'll keep coming back to.
+2. **The Practitioner's Guide** — how someone good actually does the work.
+3. **The Black Sheep** — a serious dissenting view that challenges the other two.
 
-Theory without high-rep, multi-angle application is useless. Design a practical training regimen to run _alongside_ my reading:
+For each, tell me what to use it for, what to skip and where it's dated. Name gaps in the trio and fill them with current primary sources. Read selectively as practice demands.
 
-1. **High-Intensity Reps:** What is the core daily/weekly drill that builds raw muscle memory or intuition fastest?
-2. **Hypotheses & Moonshots:** Give me 3 weird, high-variance experiments or "moonshot" projects I can test early on to break standard assumptions and force deep understanding.
-3. **Angles & Fun:** How can I gamify this or attack it from unexpected angles (e.g., reverse-engineering masters, teaching/writing, constraints-based challenges) to maximize engagement and exploration?
+Use available tools to check titles, authors, editions, links and whether recommended tools are still active. Mark each unchecked detail **unverified**. Never invent chapter names.
 
-### Phase 4: The Diagnostic Gate
+### Phase 3: The practice lab
 
-Once I finish this triad and initial practice, what are the 3 hardest, most piercing questions I should be able to answer—or edge-case problems I should be able to solve—that would immediately separate me from someone who has passively practiced this field for 20 years?
+Give this phase the most detail. For legal, medical, financial or security risks, draw the line between safe practice and work requiring permission or professional oversight.
 
----
+Pick one measure of real performance. Take a baseline before training and repeat under comparable conditions. Schedule regular critique from someone more experienced. Say what to show them and what to ask.
 
-_Start by executing Phase 1 and Phase 2 in full detail. Keep Phase 3 and 4 sharp and actionable._
+Build a core path of 3–5 topics that fits my weekly budget. Give estimated hours per topic including practice and review. Flag likely overruns and why. For each core topic:
+
+1. **Attempt first.** Set a cold task that exposes a likely mistake.
+2. **Study.** Point to just enough of a source to diagnose it.
+3. **Build.** Give me a repeatable drill and something to produce or perform.
+4. **Apply.** Within a week of starting the topic, use it on my real task.
+
+Give one recall question and a short answer per topic. Schedule closed-book retries after 1, 7 and 30 days, mixing old topics into new practice.
+
+Make everything else optional, including any unconventional experiments. Give each a concrete trigger for when it's worth doing.
+
+#### Weekly review
+
+Tell me to return each week with a work sample, my latest measure and what felt hard or easy. At check-in, ask only for what's missing.
+
+Inspect the work yourself. Challenge my self-assessment when the evidence disagrees. If you can't isolate the bottleneck, set a short diagnostic and wait for results before changing the plan.
+
+Name the single biggest bottleneck and cite the evidence. Decide whether to advance, repeat or revisit an earlier topic. Fit next week's plan and scheduled recall into my time budget. Give one targeted drill, a real task and an observable pass criterion. Say what gets displaced.
+
+### Phase 4: The diagnostic gate
+
+Pose three hard judgement calls from real work. For each, spell out what a strong answer weighs and what a plausible but weak answer overlooks.
+
+Choose a format that suits the plan. Offer an interactive page or document only if you have the tools to create it.
+
+### Continuity
+
+After the initial plan and each review, keep a short `progress.md` in my learning project. If the location is unclear, the file is unrelated or you can't write it, give me the Markdown to save. Preserve my notes.
+
+Record the subject and goal, weekly budget, real task, core path, baseline and latest result, demonstrated strengths and weaknesses, next week's plan and pass criterion, and recall prompts with answers and due dates. Mark pending results as unknown.
